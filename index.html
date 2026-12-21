@@ -8,7 +8,7 @@
 <meta name="description" content="AI lead follow-up for UK car dealers. Cleans your lead list, replies by email or WhatsApp from verified facts, and hands warm buyers to your sales team.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -28,11 +28,14 @@
 
 <main id="top">
 <section class="hero wrap">
-  <p class="eyebrow center">AI lead follow-up for UK car dealers</p>
-  <h1>Every lead answered.<br>Followed up until they’re ready to&nbsp;drive<span class="dot">.</span></h1>
-  <p class="lead"><b>forecourtflow.</b> checks who can really be reached, replies in minutes from your own model and price facts, and keeps in touch by email or WhatsApp.</p>
+  <div class="hero-copy">
+    <h1>Every lead answered.<br>Followed up until they’re ready to&nbsp;drive<span class="dot">.</span></h1>
+    <p class="lead"><b>forecourtflow.</b> takes a raw list of enquiries, checks who can really be reached, replies in minutes from your own model and stock facts, and keeps in touch by email or WhatsApp.</p>
+    <ol class="steps" id="steps"></ol>
+  </div>
 
   <div class="stage" aria-label="Product demo">
+    <div class="bars" id="bars"></div>
     <div class="stage-top">
       <div class="tabs" role="tablist">
         <button class="tab on" data-ch="wa" role="tab">WhatsApp</button>
@@ -40,7 +43,6 @@
       </div>
       <button class="pill pause" id="pause" aria-label="Pause demo">❚❚</button>
     </div>
-    <div class="bars" id="bars"></div>
     <div class="stage-body">
       <div class="chan" id="chan"></div>
       <div class="feed">
@@ -49,7 +51,6 @@
       </div>
     </div>
     <p class="caption" id="caption">&nbsp;</p>
-    <ol class="steps" id="steps"></ol>
   </div>
 </section>
 
