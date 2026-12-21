@@ -158,4 +158,19 @@ h2{font-size:clamp(32px,3.6vw,48px);line-height:1.08;font-weight:700;max-width:7
 .steps li time{margin-left:0}
 .card-ev .t{justify-content:flex-start;gap:10px}
 .mail-subj{margin-top:auto}
-@media(max-width:980px){.steps{grid-template-columns:1fr 1fr}.steps li{flex-direction:row;align-items:center}}
+@media(max-width:980px){}
+html,body{overflow-x:clip}
+.stage,.stage-body,.chan,.feed,.phone,.mail{min-width:0}
+.chan,.phone,.mail{min-height:400px}
+.chat{min-height:320px}
+.hero{padding-top:40px}
+.hero .lead{margin-bottom:32px}
+@media(max-width:980px){
+ .stage{padding:14px 12px;border-radius:22px}
+ .steps{display:flex;overflow-x:auto;gap:8px;padding-bottom:6px;scrollbar-width:thin}
+ .steps li{flex:0 0 auto;flex-direction:row;align-items:center;white-space:nowrap}
+ .chan,.phone,.mail{min-height:340px}.chat{min-height:260px}
+ .hero h1{font-size:34px}
+ .nav-in{gap:12px}
+ .wrap{padding:0 16px}
+}
