@@ -10,6 +10,13 @@ const IC = {
   mail: I('<path d="M4 6h16v12H4zM4 7l8 6 8-6"/>'),
 };
 
+const G = {
+  back: I('<path d="M15 5l-7 7 7 7"/>'), arch: I('<rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10h14V9M10 13h4"/>'),
+  del: I('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>'), read: I('<path d="M4 6h16v12H4zM4 7l8 6 8-6"/>'),
+  reply: I('<path d="M10 8L4 13l6 5M4 13h10a6 6 0 016 6"/>'), fwd: I('<path d="M14 8l6 5-6 5M20 13H10a6 6 0 00-6 6"/>'),
+  star: I('<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>'),
+};
+const AVC = { "Alex Morgan": "#7b5ea7", "Demo Motors": "#1a73e8" };
 const WA = { view: "wa", steps: [
   { ic: IC.in, label: "Lead lands in your list", time: "19:12", ms: 4200, cap: "Lead read. Checking the contact details.",
     msgs: [{ day: "Tuesday" }, { in: 1, tag: "Web enquiry", name: "Alex Morgan · Electric SUV", text: "“Hi, what’s the range on the Long Range version? Happy to chat on WhatsApp.”", t: "19:12" }],
@@ -70,7 +77,12 @@ function mount() {
   });
   chan.innerHTML = scen.view === "wa"
     ? `<div class="phone"><div class="phone-head"><div class="av">D</div><div><b>Demo Motors</b> <i class="tick">✔</i><small>Business account</small></div></div><div class="chat" id="list"></div></div>`
-    : `<div class="mail"><div class="mail-bar"><i></i><i></i><i></i><span>Inbox · Demo Motors</span></div><div class="mail-list" id="list"></div></div>`;
+    : `<div class="mail">
+        <div class="gm-top"><span class="gm-m">M</span><span class="gm-search">Search mail</span><span class="gm-av">D</span></div>
+        <div class="gm-tools"><span>${G.back}</span><span>${G.arch}</span><span>${G.del}</span><span>${G.read}</span><i class="gm-sp"></i><span class="gm-cnt">1 of 24</span></div>
+        <div class="gsubj" id="gsubj"></div><div class="gm-body" id="list"></div>
+        <div class="gm-reply"><span class="gm-btn">${G.reply} Reply</span><span class="gm-btn">${G.fwd} Forward</span></div>
+      </div>`;
 }
 
 function addWA(list, m) {
@@ -83,11 +95,14 @@ function addWA(list, m) {
 }
 
 function addEM(list, m) {
-  if (m.draft) return list.insertAdjacentHTML("beforeend", `<div class="em draft" data-draft><div class="hd"><b>Demo Motors</b><span>drafting…</span></div>forecourtflow. is writing a reply…</div>`);
-  if (m.approve) { const p = list.querySelector("[data-pending]"); if (p) { p.removeAttribute("data-pending"); const st = p.querySelector(".st"); st.textContent = "Sent"; st.classList.add("ok"); p.querySelector("small").textContent = m.approve; p.classList.remove("draft"); } return; }
-  if (m.replaceDraft) list.querySelectorAll("[data-draft]").forEach((e) => e.remove());
-  if (m.subj && !list.querySelector(".mail-subj")) list.insertAdjacentHTML("afterbegin", `<div class="mail-subj">${m.subj}</div>`);
-  list.insertAdjacentHTML("beforeend", `<div class="em${m.out ? " out draft" : ""}"${m.out ? " data-pending" : ""}><div class="hd"><b>${m.from}</b><span>${m.to}${m.t ? " · " + m.t : ""}</span></div>${m.text}${m.status ? `<span class="st">${m.status}</span><small></small>` : ""}</div>`);
+  const mk = (cls, name, to, time, body, extra = "") => `<div class="gmsg ${cls}"><div class="gav" style="background:${AVC[name] || "#5f6368"}">${name[0]}</div><div class="gcol"><div class="ghd"><b>${name}</b><span class="gto">${to}</span><span class="gtime">${time}</span><span class="gstar">${G.star}</span></div><div class="gtxt">${body}</div>${extra}</div></div>`;
+  if (m.draft) return list.insertAdjacentHTML("beforeend", mk("gdraft", "Demo Motors", "to Alex Morgan", '<em class="red">Draft</em>', "forecourtflow. is writing a reply…") .replace("data-x", "") .replace('class="gmsg', 'data-draft class="gmsg'));
+  if (m.approve) { const p = list.querySelector("[data-pending]"); if (p) { p.removeAttribute("data-pending"); p.classList.remove("gdraft"); p.querySelector(".gtime").textContent = "09:06"; const b = p.querySelector(".gchip"); b.textContent = "Sent"; b.classList.add("ok"); p.querySelector(".gnote").textContent = m.approve; } return; }
+  if (m.replaceDraft) list.querySelectorAll("[data-draft]").forEach((x) => x.remove());
+  if (m.subj) document.getElementById("gsubj").innerHTML = `<h4>${m.subj}</h4><span class="gin">Inbox</span>`;
+  const extra = m.status ? `<div class="gfoot"><span class="gchip">${m.status}</span><span class="gnote"></span></div>` : "";
+  const html = mk(m.out ? "gdraft" : "", m.from, m.to, m.out ? '<em class="red">Draft</em>' : m.t, m.text, extra);
+  list.insertAdjacentHTML("beforeend", m.out ? html.replace('class="gmsg', 'data-pending class="gmsg') : html);
 }
 
 function addEvent(e) {
