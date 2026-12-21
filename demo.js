@@ -16,6 +16,16 @@ const G = {
   reply: I('<path d="M10 8L4 13l6 5M4 13h10a6 6 0 016 6"/>'), fwd: I('<path d="M14 8l6 5-6 5M20 13H10a6 6 0 00-6 6"/>'),
   star: I('<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>'),
 };
+const W = {
+  back: I('<path d="M15 5l-7 7 7 7"/>'), video: I('<rect x="3" y="7" width="12" height="10" rx="2"/><path d="M15 11l6-3v8l-6-3"/>'),
+  call: I('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/>'),
+  dots: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg>',
+  smile: I('<circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9.5h.01M15 9.5h.01"/>'),
+  clip: I('<path d="M20 11l-8 8a5 5 0 01-7-7l9-9a3.5 3.5 0 015 5l-9 9a2 2 0 01-3-3l8-8"/>'),
+  mic: I('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/>'),
+  lock: '<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M7 10V8a5 5 0 0110 0v2h1a1 1 0 011 1v9a1 1 0 01-1 1H6a1 1 0 01-1-1v-9a1 1 0 011-1zm2 0h6V8a3 3 0 00-6 0z"/></svg>',
+};
+const TICKS = (c) => `<svg class="tk" width="16" height="11" viewBox="0 0 18 12" fill="none" stroke="${c}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6.5l3.5 3.5L11 2.5M7 10l.6.5L14.5 2.5"/></svg>`;
 const AVC = { "Alex Morgan": "#7b5ea7", "Demo Motors": "#1a73e8" };
 const WA = { view: "wa", steps: [
   { ic: IC.in, label: "Lead lands in your list", time: "19:12", ms: 4200, cap: "Lead read. Checking the contact details.",
@@ -76,7 +86,13 @@ function mount() {
     const b = document.createElement("i"); b.innerHTML = "<b></b>"; bars.appendChild(b);
   });
   chan.innerHTML = scen.view === "wa"
-    ? `<div class="phone"><div class="phone-head"><div class="av">D</div><div><b>Demo Motors</b> <i class="tick">✔</i><small>Business account</small></div></div><div class="chat" id="list"></div></div>`
+    ? `<div class="phone">
+        <div class="wa-head"><span class="wa-i">${W.back}</span><div class="av">D</div>
+          <div class="wa-who"><b>Demo Motors <i class="tick">✔</i></b><small>Business account</small></div>
+          <span class="wa-i">${W.video}</span><span class="wa-i">${W.call}</span><span class="wa-i">${W.dots}</span></div>
+        <div class="chat" id="list"></div>
+        <div class="wa-bar"><span class="wa-in"><span class="wa-i">${W.smile}</span><em>Message</em><span class="wa-i">${W.clip}</span></span><span class="wa-mic">${W.mic}</span></div>
+      </div>`
     : `<div class="mail">
         <div class="gm-top"><span class="gm-m">M</span><span class="gm-search">Search mail</span><span class="gm-av">D</span></div>
         <div class="gm-tools"><span>${G.back}</span><span>${G.arch}</span><span>${G.del}</span><span>${G.read}</span><i class="gm-sp"></i><span class="gm-cnt">1 of 24</span></div>
@@ -86,12 +102,14 @@ function mount() {
 }
 
 function addWA(list, m) {
-  if (m.day) return list.insertAdjacentHTML("beforeend", `<div class="day">${m.day}</div>`);
-  if (m.draft) return list.insertAdjacentHTML("beforeend", `<div class="msg draft" data-draft>${m.draft}</div>`);
-  if (m.approve) { const p = list.querySelector("[data-pending]"); if (p) { p.removeAttribute("data-pending"); p.classList.remove("draft"); p.querySelector(".meta").textContent = m.approve; } return; }
+  if (m.day) return list.insertAdjacentHTML("beforeend", `<div class="day">${m.day}</div><div class="enc">${W.lock} Messages are end-to-end encrypted</div>`);
+  if (m.draft) return list.insertAdjacentHTML("beforeend", `<div class="msg typing" data-draft><span></span><span></span><span></span></div>`);
+  if (m.approve) { const p = list.querySelector("[data-pending]"); if (p) { p.removeAttribute("data-pending"); p.classList.remove("draft"); p.querySelector(".meta").innerHTML = `19:14 ${TICKS("#53bdeb")}`; const n = p.querySelector(".need"); if (n) n.remove(); } return; }
   if (m.replaceDraft) list.querySelectorAll("[data-draft]").forEach((e) => e.remove());
-  const tag = m.tag ? `<span class="tag">${m.tag}</span>` : "", name = m.name ? `<b>${m.name}</b><br>` : "";
-  list.insertAdjacentHTML("beforeend", `<div class="msg${m.out ? " out" : ""}${m.pending ? " draft" : ""}"${m.pending ? " data-pending" : ""}>${tag}${name}${m.text}<span class="meta">${m.pending ? "Waiting for approval" : m.t}</span></div>`);
+  const tag = m.tag ? `<span class="tag">${m.tag}</span>` : "", name = m.name ? `<b class="nm">${m.name}</b>` : "";
+  const meta = m.pending ? `<span class="meta">Draft</span>` : `<span class="meta">${m.t}${m.out ? " " + TICKS("#53bdeb") : ""}</span>`;
+  const need = m.pending ? `<div class="need"><span>Waiting for the salesperson to approve</span><div><b>Approve and send</b><u>Edit</u></div></div>` : "";
+  list.insertAdjacentHTML("beforeend", `<div class="msg${m.out ? " out" : " in"}${m.pending ? " draft" : ""}"${m.pending ? " data-pending" : ""}>${tag}${name}${m.text}${meta}${need}</div>`);
 }
 
 function addEM(list, m) {
