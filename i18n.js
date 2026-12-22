@@ -4,7 +4,7 @@
   const Q = new URLSearchParams(location.search).get("lang");
   let lang = Q;
   try { lang = Q || localStorage.getItem("lang"); } catch (e) {}
-  if (!lang) lang = navigator.language.startsWith("zh") ? "zh" : "en";
+  if (!lang) lang = "en";
   const btn = document.getElementById("lang");
   btn.querySelector("span").textContent = lang === "zh" ? "EN" : "中";
   btn.title = btn.ariaLabel = lang === "zh" ? "Switch to English" : "切换到中文";
