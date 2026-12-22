@@ -9,7 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=10">
+<link rel="stylesheet" href="styles.css?v=12">
+<link rel="stylesheet" href="hero.css?v=12">
 </head>
 <body>
 
@@ -20,27 +21,37 @@
     <a href="#gate">Price gate</a>
     <a href="#faq">Questions</a>
   </nav>
-  <a class="btn small" href="#contact">Talk to us</a>
+  <div class="nav-end">
+    <button id="lang" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span></span></button>
+    <a class="btn small" href="#contact">Talk to us</a>
+  </div>
 </header>
 
 <main id="top">
-<section class="hero">
-  <p class="kicker">Lead follow-up for UK car dealers</p>
-  <h1><span class="line">No enquiry</span><span class="line">left <em>parked.</em></span></h1>
-  <div class="hero-row">
-    <p>Web forms, spreadsheets and late-night messages go in. Checked contacts, drafted replies and warm buyers come out.</p>
-    <a class="btn" href="#road">Follow one lead</a>
+<section class="hero wrap">
+  <div class="hero-copy">
+    <h1>Every lead answered.<br>Followed up until they’re ready to&nbsp;drive<span class="dot">.</span></h1>
+    <p class="lead"><b>forecourtflow.</b> takes a raw list of enquiries, checks who can really be reached, replies in minutes from your own model and stock facts, and keeps in touch by email or WhatsApp.</p>
+    <ol class="steps" id="steps"></ol>
   </div>
 
-  <div class="board" aria-label="Example lead board with fictional data">
-    <div class="board-head"><span>Time</span><span>Enquiry</span><span>Via</span><span>Status</span></div>
-    <div id="rows">
-      <div class="row"><span>19:12</span><span>A. Morgan · Electric SUV</span><span>Web</span><span class="st">Draft ready</span></div>
-      <div class="row"><span>19:20</span><span>J. Patel · Hatchback</span><span>WhatsApp</span><span class="st">Replied</span></div>
-      <div class="row"><span>20:03</span><span>S. Hughes · Saloon</span><span>Email</span><span class="st">Test drive asked</span></div>
-      <div class="row"><span>21:47</span><span>R. Evans · Estate</span><span>Email</span><span class="st">With sales</span></div>
+  <div class="stage" aria-label="Product demo">
+    <div class="bars" id="bars"></div>
+    <div class="stage-top">
+      <div class="tabs" role="tablist">
+        <button class="tab on" data-ch="wa" role="tab">WhatsApp</button>
+        <button class="tab" data-ch="em" role="tab">Email</button>
+      </div>
+      <button class="pill pause" id="pause" aria-label="Pause demo">❚❚</button>
     </div>
-    <p class="board-note">Illustrative. Names and enquiries are made up.</p>
+    <div class="stage-body">
+      <div class="chan" id="chan"></div>
+      <div class="feed">
+        <div class="feed-title"><span>What forecourtflow. is doing</span><em>● Live</em></div>
+        <div id="feed"></div>
+      </div>
+    </div>
+    <p class="caption" id="caption">&nbsp;</p>
   </div>
 </section>
 
@@ -145,6 +156,8 @@
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-<script src="app.js?v=10"></script>
+<script src="i18n.js?v=12"></script>
+<script src="demo.js?v=12"></script>
+<script src="app.js?v=12"></script>
 </body>
 </html>

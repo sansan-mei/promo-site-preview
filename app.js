@@ -4,23 +4,6 @@ $("#yr").textContent = new Date().getFullYear();
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches || location.search.includes("static");
 const anim = !!(window.gsap && window.ScrollTrigger) && !still;
 
-// Split-flap text on the lead board
-const ABC = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-function flap(el, text) {
-  if (still) return (el.textContent = text);
-  clearInterval(el._t);
-  let n = 0;
-  el._t = setInterval(() => {
-    n += 0.6;
-    el.textContent = [...text].map((c, i) => (i < n || c === " " ? c : ABC[Math.random() * ABC.length | 0])).join("");
-    if (n >= text.length) clearInterval(el._t);
-  }, 35);
-}
-const FLOW = ["New enquiry", "Checking", "Draft ready", "Replied", "Test drive asked", "With sales"];
-const sts = $$(".st"), pos = [2, 3, 4, 5];
-let k = 0;
-if (!still) setInterval(() => { const i = k++ % sts.length; pos[i] = (pos[i] + 1) % FLOW.length; flap(sts[i], FLOW[pos[i]]); }, 1400);
-
 // Price gate
 const scanner = $(".scanner");
 $$(".toggle button").forEach((b) => (b.onclick = () => {
@@ -30,10 +13,10 @@ $$(".toggle button").forEach((b) => (b.onclick = () => {
   const done = () => {
     scanner.classList.toggle("bad", bad);
     $("tr[data-p]").classList.toggle("hit", !bad);
-    $("#verdict").textContent = bad ? "Stopped: not in your table. Sent to a person." : "Passed: found in your table";
+    $("#verdict").textContent = bad ? t("Stopped: not in your table. Sent to a person.") : t("Passed: found in your table");
   };
   if (!anim) return done();
-  scanner.classList.remove("bad"); $("tr[data-p]").classList.remove("hit"); $("#verdict").textContent = "Checking…";
+  scanner.classList.remove("bad"); $("tr[data-p]").classList.remove("hit"); $("#verdict").textContent = t("Checking…");
   gsap.fromTo(".beam", { top: 0, opacity: 1 }, { top: "100%", duration: 0.8, ease: "power1.inOut", overwrite: true,
     onComplete: () => { gsap.set(".beam", { opacity: 0 }); done(); if (bad) gsap.fromTo(scanner, { x: -14 }, { x: 0, duration: 0.6, ease: "elastic.out(1,.25)" }); } });
 }));
@@ -41,25 +24,13 @@ $("tr[data-p]").classList.add("hit");
 
 if (anim) {
   gsap.registerPlugin(ScrollTrigger);
-  // Headline letters flip up
-  $$("h1 .line").forEach((line) => {
-    const walk = (node) => [...node.childNodes].forEach((c) => {
-      if (c.nodeType !== 3) return walk(c);
-      const f = document.createDocumentFragment();
-      [...c.textContent].forEach((ch) => {
-        if (ch === " ") return f.append(" ");
-        const s = document.createElement("span"); s.className = "ch"; s.textContent = ch; f.append(s);
-      });
-      c.replaceWith(f);
-    });
-    walk(line);
-  });
-  gsap.from("h1 .ch", { yPercent: 110, rotateX: -90, opacity: 0, stagger: 0.035, duration: 0.9, ease: "expo.out", transformPerspective: 700 });
-  gsap.from(".board", { y: 80, rotateX: 18, opacity: 0, duration: 1.2, delay: 0.5, ease: "expo.out", transformPerspective: 1000 });
+  // Hero entrance
+  gsap.from(".hero-copy > h1, .hero-copy > .lead", { y: 36, opacity: 0, duration: 0.9, stagger: 0.12, ease: "expo.out" });
+  gsap.from(".stage", { y: 60, opacity: 0, duration: 1, delay: 0.2, ease: "expo.out" });
 
   // Statement lights up word by word
   const say = $("#say");
-  say.innerHTML = say.textContent.split(" ").map((w) => `<span class="w">${w}</span>`).join(" ");
+  say.innerHTML = say.textContent.split(document.documentElement.lang === "zh" ? "" : " ").map((w) => `<span class="w">${w}</span>`).join(document.documentElement.lang === "zh" ? "" : " ");
   gsap.fromTo("#say .w", { opacity: 0.12 }, { opacity: 1, stagger: 0.1, ease: "none",
     scrollTrigger: { trigger: ".statement", start: "top 65%", end: "bottom 80%", scrub: true } });
 
