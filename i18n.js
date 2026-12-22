@@ -19,8 +19,8 @@
   const ZH = {
     // nav, hero
     "The route": "线索路线", "Price gate": "价格关卡", "Questions": "常见问题", "Talk to us": "联系我们",
-    "Every lead answered.": "每条线索都有回应，", "Followed up until they’re ready to drive": "一直跟进到客户想试驾",
-    "takes a raw list of enquiries, checks who can really be reached, replies in minutes from your own model and stock facts, and keeps in touch by email or WhatsApp.": "接手原始的咨询名单，核对哪些人能联系上，几分钟内按你自己的车型和库存数据回复，再用邮件或 WhatsApp 持续跟进。",
+    "Answer while they’re": "趁他还在看车，", "still looking": "回复已经到了",
+    "replies in minutes with your own prices, keeps the chat going, and hands your salesperson a buyer who wants to drive.": "几分钟内用你的价格回复，一路跟到客户想试驾，再交给你的销售。",
     // demo
     "What forecourtflow. is doing": "forecourtflow. 正在做什么", "● Live": "● 实时", "now": "刚刚", "Business account": "企业账号", "Message": "输入消息", "Tuesday": "星期二",
     "Messages are end-to-end encrypted": "消息已端到端加密", "Draft": "草稿", "Approve and send": "批准并发送", "Edit": "修改", "Waiting for the salesperson to approve": "等待销售批准",
@@ -51,8 +51,8 @@
     "A reply goes straight into the same conversation.": "客户回复直接进入同一段对话。", "Thursday at 17:30 please.": "周四 17:30 吧。", "Customer replied": "客户已回复", "Slot chosen · Thu 17:30": "已选时段 · 周四 17:30",
     "Auto-replies and unsubscribes stop the sequence. This one is warm, so it goes to a person.": "自动回复和退订会终止跟进。这位有意向，转给真人。", "Test drive request · conversation attached": "试驾申请 · 附完整对话",
     // statement, road
-    "Someone asked about a car at nine in the evening. By morning they have asked two other showrooms. The first clear answer gets the conversation.": "有人晚上九点问了一台车。到第二天早上，他又问过两家店。谁先给出明确答复，谁就拿到对话。",
-    "One lead, five stops.": "一条线索，五站路。", "Scroll to drive it from a messy row to your salesperson.": "向下滚动，把一行乱数据开到销售手里。",
+    "They asked at nine at night. By morning they’ve messaged two other showrooms. Be the one who already answered.": "他晚上九点问的价。到早上，已经又问了两家。做那个早就回了他的店。",
+    "From “just asking” to “see you Thursday”.": "从“随便问问”到“周四见”。", "Follow one enquiry all the way to your salesperson.": "跟着一条咨询，一路走到销售手里。",
     "Tidy the row": "整理数据", "Messy entries are cleaned and the original is kept beside each change.": "清理杂乱录入，每处改动旁保留原始值。",
     "Check it can be reached": "核对能否联系上", "Postcode found": "邮编存在", "Mobile format valid": "手机号格式有效", "Email domain takes mail": "邮箱域名能收信",
     "Every lead gets a grade from A to D, so the team knows where to spend time.": "每条线索评 A 到 D 级，团队知道时间该花在哪。",
@@ -62,7 +62,7 @@
     "Hand over the keys": "交钥匙", "Test drive request": "试驾申请", "Thu 17:30": "周四 17:30", "Conversation attached": "附完整对话", "Dealer to confirm": "待门店确认",
     "A person takes it from here. Nothing counts as booked until the dealer says so.": "之后由真人接手，门店确认前都不算预约。",
     // price gate
-    "A price only passes if it's on your list.": "价格在你的价目表里才放行。",
+    "Every price it quotes is your price.": "报出去的每个价，都是你的价。",
     "Each pound figure in a draft is checked in code against your price table. If one isn't there, the draft is stopped and flagged for a person.": "草稿里的每个英镑数字都由代码对照价目表。查不到就拦下，交给人处理。",
     "Listed price": "表内价格", "Made-up price": "编造价格", "The entry model starts from": "入门车型落地价", "on the road.": "起。",
     "Sample price table": "示例价目表", "Entry hatchback": "入门两厢车", "Family SUV": "家用 SUV", "Saloon": "三厢轿车",
@@ -73,7 +73,7 @@
     "Where do prices and stock facts come from?": "价格和库存数据从哪来？", "From files you give us. This first version does not connect to your DMS.": "来自你提供的文件。第一版不对接 DMS。",
     "Can it start WhatsApp conversations?": "能主动发起 WhatsApp 对话吗？", "Messages you start on WhatsApp need a Meta-approved template, and Meta limits how many you can send. Free-text replies are possible for 24 hours after the customer writes.": "主动发起需要 Meta 审核过的模板，且有数量限制。客户来信后 24 小时内可以自由回复。",
     "How is customer data handled?": "客户数据怎么处理？", "Placeholder: data terms and privacy notice to be confirmed by the company before launch.": "占位：数据条款和隐私声明待公司上线前确认。",
-    "Bring us your coldest list.": "把最冷的名单交给我们。", "Send a small anonymised sample and see the replies it would draft.": "发一小份脱敏样本，看看它会怎么回。",
+    "How many enquiries went quiet last month?": "上个月有多少咨询没了下文？", "Send us a few, anonymised. We’ll show you what we would have said.": "脱敏后发几条过来，看看换我们会怎么回。",
     "Privacy": "隐私政策", "Terms": "使用条款", "Company name, registered address ·": "公司名称、注册地址 ·",
   };
 
@@ -87,7 +87,7 @@
     while (w.nextNode()) text(w.currentNode);
   };
   walk(document.body);
-  document.title = "forecourtflow — 不让任何一条咨询搁着";
+  document.title = "forecourtflow — 趁他还在看车，回复已经到了";
   // Demo content is injected later; translate it as it arrives.
   new MutationObserver((list) => list.forEach((m) => (m.type === "characterData" ? text(m.target) : m.addedNodes.forEach(walk))))
     .observe(document.body, { childList: true, subtree: true, characterData: true });
