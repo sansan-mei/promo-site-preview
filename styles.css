@@ -84,3 +84,16 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
 #lang{display:flex;align-items:center;gap:6px;height:38px;padding:0 12px;background:none;color:var(--cream);border:1.5px solid #4b6a5c;border-radius:4px;font:700 14px Archivo,sans-serif;cursor:pointer}
 #lang:hover{border-color:var(--amber);color:var(--amber)}
 html[lang=zh] h1,html[lang=zh] h2,html[lang=zh] h3{line-height:1.2}
+
+/* light theme */
+body{background:#fffdf8;color:var(--ink)}
+.btn{color:var(--ink)}
+#lang{color:var(--ink);border-color:#cfd8d2}#lang:hover{color:#9a6400;border-color:var(--amber)}
+.statement,.road{background:#eef6f0}
+.gate{background:#fffdf8}
+.toggle button{color:var(--ink);border-color:#b9ccc0}
+.toggle button.on{background:var(--green);border-color:var(--green);color:#fff}
+.scanner{background:#fff;border:1px solid #e3e8e2;box-shadow:0 30px 60px -35px #10231c66}
+.tarmac{background:#59645f}
+.faq{background:#fff6e2}
+.cta{background:#dcefe2}
