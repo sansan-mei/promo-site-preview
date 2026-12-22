@@ -63,3 +63,12 @@ details p{color:#5d6e66}
 @media(min-width:981px) and (max-height:750px){.hero .lead{display:none}}
 h1,h2,.statement p{text-wrap:balance}
 html[lang=zh] .hero h1{font-size:clamp(28px,min(2.8vw,6vh),40px)}
+
+/* demo stage: deeper backdrop so the WhatsApp / email windows stand out */
+.hero .stage{background:radial-gradient(130% 100% at 20% 0%,#3f8a70 0%,#2a5f4e 55%,#1f473b 100%);color:#fff;box-shadow:0 30px 60px -30px #1f473bb0}
+.hero .bars i{background:#ffffff33}.hero .bars i b{background:var(--amber)}
+.hero .tabs{background:#ffffff1f}.hero .tab{color:#e3f1ea}.hero .tab.on{background:#fff;color:#1f473b}
+.hero .pill{background:#ffffff1f;color:#fff}
+.hero .feed-title{color:#d3e8de}.hero .feed-title em{color:#ffd58f}
+.hero .card-ev{background:#ffffffeb;color:var(--ink)}.hero .card-ev.run{background:#fff;outline:2px solid var(--amber)}
+.hero .caption{color:#fff}
