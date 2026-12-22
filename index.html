@@ -4,139 +4,147 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>forecourtflow. — Every lead answered, followed up until they're ready to drive</title>
-<meta name="description" content="AI lead follow-up for UK car dealers. Cleans your lead list, replies by email or WhatsApp from verified facts, and hands warm buyers to your sales team.">
+<title>forecourtflow — No enquiry left parked</title>
+<meta name="description" content="AI lead follow-up for UK car dealers: cleans your lead list, drafts replies from your own price table, and passes warm buyers to your sales team.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=4">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=10">
 </head>
 <body>
 
 <header class="nav">
-  <div class="wrap nav-in">
-    <a class="logo" href="#top">forecourtflow<span>.</span></a>
-    <nav class="links">
-      <a href="#how">How it works</a>
-      <a href="#facts">Facts, not guesses</a>
-      <a href="#channels">Channels</a>
-      <a href="#faq">FAQ</a>
-    </nav>
-    <a class="btn" href="#contact">Talk to us</a>
-  </div>
+  <a class="logo" href="#top"><i></i>forecourtflow</a>
+  <nav>
+    <a href="#road">The route</a>
+    <a href="#gate">Price gate</a>
+    <a href="#faq">Questions</a>
+  </nav>
+  <a class="btn small" href="#contact">Talk to us</a>
 </header>
 
 <main id="top">
-<section class="hero wrap">
-  <div class="hero-copy">
-    <h1>Every lead answered.<br>Followed up until they’re ready to&nbsp;drive<span class="dot">.</span></h1>
-    <p class="lead"><b>forecourtflow.</b> takes a raw list of enquiries, checks who can really be reached, replies in minutes from your own model and stock facts, and keeps in touch by email or WhatsApp.</p>
-    <ol class="steps" id="steps"></ol>
+<section class="hero">
+  <p class="kicker">Lead follow-up for UK car dealers</p>
+  <h1><span class="line">No enquiry</span><span class="line">left <em>parked.</em></span></h1>
+  <div class="hero-row">
+    <p>Web forms, spreadsheets and late-night messages go in. Checked contacts, drafted replies and warm buyers come out.</p>
+    <a class="btn" href="#road">Follow one lead</a>
   </div>
 
-  <div class="stage" aria-label="Product demo">
-    <div class="bars" id="bars"></div>
-    <div class="stage-top">
-      <div class="tabs" role="tablist">
-        <button class="tab on" data-ch="wa" role="tab">WhatsApp</button>
-        <button class="tab" data-ch="em" role="tab">Email</button>
-      </div>
-      <button class="pill pause" id="pause" aria-label="Pause demo">❚❚</button>
+  <div class="board" aria-label="Example lead board with fictional data">
+    <div class="board-head"><span>Time</span><span>Enquiry</span><span>Via</span><span>Status</span></div>
+    <div id="rows">
+      <div class="row"><span>19:12</span><span>A. Morgan · Electric SUV</span><span>Web</span><span class="st">Draft ready</span></div>
+      <div class="row"><span>19:20</span><span>J. Patel · Hatchback</span><span>WhatsApp</span><span class="st">Replied</span></div>
+      <div class="row"><span>20:03</span><span>S. Hughes · Saloon</span><span>Email</span><span class="st">Test drive asked</span></div>
+      <div class="row"><span>21:47</span><span>R. Evans · Estate</span><span>Email</span><span class="st">With sales</span></div>
     </div>
-    <div class="stage-body">
-      <div class="chan" id="chan"></div>
-      <div class="feed">
-        <div class="feed-title"><span>What forecourtflow. is doing</span><em>● Live</em></div>
-        <div id="feed"></div>
-      </div>
-    </div>
-    <p class="caption" id="caption">&nbsp;</p>
+    <p class="board-note">Illustrative. Names and enquiries are made up.</p>
   </div>
 </section>
 
-<section class="band" id="how">
-  <div class="wrap">
-    <p class="eyebrow">How it works</p>
-    <h2>From a messy spreadsheet to a booked test drive.</h2>
-    <div class="grid3">
-      <article class="card">
-        <span class="num">01</span>
-        <h3>Clean the list</h3>
-        <p>Paste or upload raw contacts in any format. Postcodes, phone numbers and emails are tidied and checked, every change is kept next to the original, and each lead gets a reachability grade from A to D.</p>
+<section class="statement">
+  <p id="say">Someone asked about a car at nine in the evening. By morning they have asked two other showrooms. The first clear answer gets the conversation.</p>
+</section>
+
+<section class="road" id="road">
+  <div class="road-pin">
+    <div class="road-title">
+      <h2>One lead, five stops.</h2>
+      <p>Scroll to drive it from a messy row to your salesperson.</p>
+    </div>
+    <div class="track" id="track">
+      <article class="stop">
+        <b class="sign">1</b>
+        <h3>Tidy the row</h3>
+        <div class="ticket mono"><s>alex MORGAN, 07700900123 , cv31ej</s><br>Alex Morgan<br>+44 7700 900123<br>CV3 1EJ</div>
+        <p>Messy entries are cleaned and the original is kept beside each change.</p>
       </article>
-      <article class="card">
-        <span class="num">02</span>
-        <h3>Reply from facts</h3>
-        <p>The assistant answers questions about models and nearby dealers using your own tables. If it can’t find the answer it says “I’ll confirm and come back to you” and flags the lead for a person.</p>
+      <article class="stop">
+        <b class="sign">2</b>
+        <h3>Check it can be reached</h3>
+        <div class="ticket"><span class="grade">A</span><span>Postcode found<br>Mobile format valid<br>Email domain takes mail</span></div>
+        <p>Every lead gets a grade from A to D, so the team knows where to spend time.</p>
       </article>
-      <article class="card">
-        <span class="num">03</span>
-        <h3>Hand over warm buyers</h3>
-        <p>Buying intent is scored in the background. When someone is ready to talk price or book a drive, the full conversation goes to the right salesperson.</p>
+      <article class="stop">
+        <b class="sign">3</b>
+        <h3>Draft the answer</h3>
+        <div class="ticket"><q>Hi Alex, the Long Range version is listed at 400 miles WLTP. Would a test drive near Coventry help?</q></div>
+        <p>Written from your model and dealer tables, by email or WhatsApp.</p>
       </article>
+      <article class="stop">
+        <b class="sign">4</b>
+        <h3>You give the nod</h3>
+        <div class="ticket stampbox"><span class="stamp">Approved</span><small class="mono">by sales · 19:14</small></div>
+        <p>Review mode holds each draft until a person approves it.</p>
+      </article>
+      <article class="stop">
+        <b class="sign">5</b>
+        <h3>Hand over the keys</h3>
+        <div class="ticket mono">Test drive request<br>Thu 17:30<br>Conversation attached<br>Dealer to confirm</div>
+        <p>A person takes it from here. Nothing counts as booked until the dealer says so.</p>
+      </article>
+    </div>
+    <div class="tarmac">
+      <svg id="car" viewBox="0 0 160 64" width="150" height="60" aria-hidden="true">
+        <path d="M6 46V34q2-8 16-10l24-4 18-13q4-3 10-3h30q8 0 14 7l12 13 18 4q8 2 8 10v8z" fill="#ffb31a"/>
+        <path d="M56 21l14-10h14v11zM90 11h15q5 0 9 4l8 8H90z" fill="#10231c"/>
+        <g class="wheel"><circle cx="38" cy="47" r="13" fill="#0b0f0d"/><circle cx="38" cy="47" r="5" fill="#f4f0e6"/><path d="M38 36v22M27 47h22" stroke="#f4f0e6" stroke-width="2"/></g>
+        <g class="wheel"><circle cx="124" cy="47" r="13" fill="#0b0f0d"/><circle cx="124" cy="47" r="5" fill="#f4f0e6"/><path d="M124 36v22M113 47h22" stroke="#f4f0e6" stroke-width="2"/></g>
+      </svg>
+      <div class="lane"></div>
     </div>
   </div>
 </section>
 
-<section class="wrap split" id="facts">
+<section class="gate" id="gate">
   <div>
-    <p class="eyebrow">Facts, not guesses</p>
-    <h2>No invented prices.<br>Ever<span class="dot">.</span></h2>
-    <p class="muted">Every pound figure in a reply has to come from your price table. The check runs in code, not in the prompt, so a confident-sounding model can’t slip a number past it.</p>
-    <ul class="ticks">
-      <li>Replies stop the moment a customer says STOP, bounces, or sends an out-of-office.</li>
-      <li>Customers who ask “are you a bot?” get a straight answer.</li>
-      <li>Shadow mode: draft everything, send nothing, until you’re happy.</li>
-    </ul>
-  </div>
-  <div class="stats">
-    <div><strong>A–D</strong><span>reachability grade on every lead</span></div>
-    <div><strong>0</strong><span>prices that don’t come from your table</span></div>
-    <div><strong>1</strong><span>conversation across email and WhatsApp</span></div>
-  </div>
-</section>
-
-<section class="dark" id="channels">
-  <div class="wrap">
-    <h2>Turn more<br>leads<br>into drives.</h2>
-    <div class="dark-right">
-      <p>One showroom or the whole group.</p>
-      <ul>
-        <li><b>Email</b> from your own domain, with unsubscribe built in.</li>
-        <li><b>WhatsApp</b> on your business number, using approved templates to start a chat.</li>
-        <li><b>Nearest dealer</b> suggested to each customer from their postcode.</li>
-        <li><b>Review mode</b> if you want a person to approve each message first.</li>
-      </ul>
+    <h2>A price only passes if it's on your list.</h2>
+    <p>Each pound figure in a draft is checked in code against your price table. If one isn't there, the draft is stopped and flagged for a person.</p>
+    <div class="toggle" role="group" aria-label="Choose a draft">
+      <button data-draft="ok" class="on">Listed price</button>
+      <button data-draft="bad">Made-up price</button>
     </div>
   </div>
+  <div class="scanner">
+    <p class="draft">The entry model starts from <span class="money" id="money">£23,450</span> on the road.</p>
+    <i class="beam"></i>
+    <table class="mono"><caption>Sample price table</caption>
+      <tr data-p="£23,450"><td>Entry hatchback</td><td>£23,450</td></tr>
+      <tr><td>Family SUV</td><td>£31,990</td></tr>
+      <tr><td>Saloon</td><td>£36,200</td></tr>
+    </table>
+    <p class="verdict" id="verdict" aria-live="polite">Passed: found in your table</p>
+  </div>
 </section>
 
-<section class="wrap faq" id="faq">
-  <p class="eyebrow">FAQ</p>
-  <h2>Things dealers ask first.</h2>
-  <details><summary>Does it message customers without my say-so?</summary><p>Only if you turn that on. The default is review mode, where drafts wait for your team to approve them.</p></details>
-  <details><summary>Where does the stock and price data come from?</summary><p>From files you give us. We don’t connect to your DMS in this first version.</p></details>
-  <details><summary>Can it start WhatsApp conversations?</summary><p>Business-initiated WhatsApp messages need a Meta-approved template and a verified business. Until that is in place we start by email and reply on WhatsApp when the customer writes first.</p></details>
-  <details><summary>How is customer data handled?</summary><p>Lead data is stored only for your account, kept out of logs, and processed under a data processing agreement. Details are shared during onboarding.</p></details>
+<div class="ribbon" aria-hidden="true"><div id="ribbon"><span>Email replies</span><span>WhatsApp</span><span>Nearest dealer by postcode</span><span>STOP means stop</span><span>Shadow mode</span><span>Honest when asked “is this a bot?”</span></div></div>
+
+<section class="faq" id="faq">
+  <h2>Asked at the desk</h2>
+  <div>
+    <details><summary>Does it message customers without my say-so?</summary><p>Only if you turn that on. In review mode, drafts wait for your team.</p></details>
+    <details><summary>Where do prices and stock facts come from?</summary><p>From files you give us. This first version does not connect to your DMS.</p></details>
+    <details><summary>Can it start WhatsApp conversations?</summary><p>Messages you start on WhatsApp need a Meta-approved template, and Meta limits how many you can send. Free-text replies are possible for 24 hours after the customer writes.</p></details>
+    <details><summary>How is customer data handled?</summary><p>Placeholder: data terms and privacy notice to be confirmed by the company before launch.</p></details>
+  </div>
 </section>
 
 <section class="cta" id="contact">
-  <div class="wrap">
-    <h2>See it on your own leads.</h2>
-    <p>Send us a small anonymised list and we’ll show you the replies it would draft.</p>
-    <a class="btn big" href="mailto:hello@example.com">Talk to us</a>
-  </div>
+  <h2>Bring us your coldest list.</h2>
+  <p>Send a small anonymised sample and see the replies it would draft.</p>
+  <a class="plate" href="mailto:hello@example.com">TALK 2 US</a>
 </section>
 </main>
 
-<footer class="wrap foot">
-  <span class="logo sm">forecourtflow<span>.</span></span>
-  <span>© <span id="yr"></span> Company name, registered address &middot; <a href="#">Privacy</a> &middot; <a href="#">Terms</a></span>
+<footer>
+  <span class="logo"><i></i>forecourtflow</span>
+  <span>© <span id="yr">2026</span> Company name, registered address · <a href="#">Privacy</a> · <a href="#">Terms</a></span>
 </footer>
 
-<script src="demo.js?v=4"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-<script src="anim.js?v=4"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>
