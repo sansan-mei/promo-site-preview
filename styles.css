@@ -23,7 +23,7 @@ h1{font-size:clamp(38px,4.2vw,56px);line-height:1.04;font-weight:700}
 .lead{margin-top:26px;font-size:18px;color:var(--muted)}
 .lead b{color:var(--ink)}
 .steps{list-style:none;margin-top:40px;display:grid;gap:10px}
-.steps li{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-weight:600;font-size:15px;cursor:pointer;transition:.25s}
+.steps li{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-weight:600;font-size:15px;cursor:pointer;transition:border-color .25s,box-shadow .25s,background .25s,color .25s}
 .steps li .ic{width:28px;height:28px;border-radius:8px;background:var(--soft);display:grid;place-items:center;font-size:14px}
 .steps li time{margin-left:auto;font-size:12px;background:#f0efec;border-radius:6px;padding:2px 8px;color:#5b5a62;font-weight:500}
 .steps li.on{border-color:#7c5cf0;box-shadow:0 0 0 2px rgba(124,92,240,.22)}

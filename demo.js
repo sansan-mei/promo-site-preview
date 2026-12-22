@@ -53,7 +53,7 @@ const WA = { view: "wa", steps: [
 
 const EM = { view: "em", steps: [
   { ic: IC.in, label: "Enquiry arrives", time: "09:03", ms: 4000, cap: "Lead read from the dealer’s enquiry form.",
-    msgs: [{ subj: "Re: Electric SUV enquiry", from: "Alex Morgan", to: "to Demo Motors", t: "09:03", text: "Hello, could you tell me the range of the Long Range version, and whether I can test drive one this week?" }],
+    msgs: [{ subj: "Electric SUV enquiry", from: "Alex Morgan", to: "to Demo Motors", t: "09:03", text: "Hello, could you tell me the range of the Long Range version, and whether I can test drive one this week?" }],
     ev: { ico: IC.in, title: "New lead", sub: "Alex Morgan · Electric SUV · Email" } },
   { ic: IC.ok, label: "Address checked", time: "09:03", ms: 3800, cap: "Email domain has mail servers. Postcode exists.",
     msgs: [{ draft: 1 }],

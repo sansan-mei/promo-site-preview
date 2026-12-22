@@ -12,9 +12,12 @@
     .from(".nav-in > *", { y: -16, opacity: 0, duration: 0.6, stagger: 0.08 })
     .from(".hero h1", { y: 36, opacity: 0, duration: 0.9 }, "-=0.3")
     .from(".hero .lead", { y: 24, opacity: 0, duration: 0.7 }, "-=0.55")
-    .from(".steps li", { x: -24, opacity: 0, duration: 0.5, stagger: 0.07 }, "-=0.4")
-    .from(".stage", { y: 50, opacity: 0, scale: 0.97, duration: 1 }, "-=1.1")
-    .from(".stage .tabs, .stage .pause", { opacity: 0, y: -10, duration: 0.5, stagger: 0.08 }, "-=0.4");
+    .fromTo(".steps li", { x: -24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, stagger: 0.07 }, "-=0.4")
+    .fromTo(".stage", { y: 50, opacity: 0, scale: 0.97 }, { y: 0, opacity: 1, scale: 1, duration: 1 }, "-=1.1")
+    .fromTo(".stage .tabs, .stage .pause", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.08 }, "-=0.4");
+  // Safety net: whatever happens, the first screen ends fully visible.
+  intro.eventCallback("onComplete", () => gsap.set(".steps li, .stage, .stage .tabs, .stage .pause", { clearProps: "opacity,transform" }));
+  setTimeout(() => { if (intro.progress() < 1) intro.progress(1); }, 6000);
 
   // Underline dot in headings pulses once
   gsap.fromTo(".hero h1 .dot", { scale: 0.4, display: "inline-block" }, { scale: 1, duration: 0.7, ease: "back.out(3)", delay: 1.1 });
