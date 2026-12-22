@@ -130,3 +130,11 @@ html[lang=zh] .hero h1{font-size:clamp(28px,min(2.8vw,6vh),40px)}
  .hero .steps li{padding:3px 10px;font-size:14px}
  .hero .steps li .ic{width:24px;height:24px}
 }
+/* both columns share one height, so their bottoms line up */
+@media(min-width:981px){
+ .hero{--h:clamp(540px,calc(100vh - 116px),760px)}
+ .hero .hero-copy{height:var(--h);display:flex;flex-direction:column}
+ .hero .stage{height:var(--h);min-height:0;max-height:none}
+ .hero .steps{margin-top:auto;padding-top:24px}
+}
+@media(min-width:981px) and (max-height:750px){.hero .steps{padding-top:14px}}
