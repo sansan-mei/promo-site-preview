@@ -62,3 +62,4 @@ details p{color:#5d6e66}
 @media(min-width:981px){.hero{align-items:center}.hero .lead{display:block;margin-top:14px;font-size:15px}.hero .steps{margin-top:18px}}
 @media(min-width:981px) and (max-height:750px){.hero .lead{display:none}}
 h1,h2,.statement p{text-wrap:balance}
+html[lang=zh] .hero h1{font-size:clamp(28px,min(2.8vw,6vh),40px)}
