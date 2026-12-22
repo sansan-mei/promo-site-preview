@@ -8,10 +8,11 @@
 <meta name="description" content="AI lead follow-up for UK car dealers: cleans your lead list, drafts replies from your own price table, and passes warm buyers to your sales team.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=27">
-<link rel="stylesheet" href="hero.css?v=27">
-<link rel="stylesheet" href="soft.css?v=27">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=29">
+<link rel="stylesheet" href="hero.css?v=29">
+<link rel="stylesheet" href="soft.css?v=29">
+<link rel="stylesheet" href="fold.css?v=29">
 </head>
 <body>
 
@@ -29,30 +30,43 @@
 </header>
 
 <main id="top">
-<section class="hero wrap">
-  <div class="hero-copy">
-    <h1>Answer while they’re<br>still looking<span class="dot">.</span></h1>
-    <p class="lead"><b>forecourtflow.</b> replies in minutes with your own prices, keeps the chat going, and hands your salesperson a buyer who wants to drive.</p>
-    <ol class="steps" id="steps"></ol>
+<section class="fold">
+  <div class="fold-head">
+    <h1>Answer while they’re <em>still looking.</em></h1>
+    <div class="fold-side">
+      <p><b>forecourtflow.</b> picks up website enquiries and lead lists, drafts a reply from your own price table, and sends it by WhatsApp or email once your salesperson says yes.</p>
+      <div class="fold-cta"><a class="btn" href="#contact">Talk to us</a><a class="ghost" href="#road">See the route ↓</a></div>
+    </div>
   </div>
 
-  <div class="stage" aria-label="Product demo">
-    <div class="bars" id="bars"></div>
-    <div class="stage-top">
+  <div class="board" aria-label="Product demo">
+    <div class="board-bar">
       <div class="tabs" role="tablist">
         <button class="tab on" data-ch="wa" role="tab">WhatsApp</button>
         <button class="tab" data-ch="em" role="tab">Email</button>
       </div>
+      <p class="caption" id="caption">&nbsp;</p>
+      <span class="demo-tag">Sample data</span>
       <button class="pill pause" id="pause" aria-label="Pause demo">❚❚</button>
     </div>
-    <div class="stage-body">
+    <div class="cols">
+      <aside class="card lead-card">
+        <div class="who"><span class="face">AM</span><div><b>Alex Morgan</b><small>Electric SUV · Long Range</small></div><span class="heat" id="heat">New</span></div>
+        <dl>
+          <div><dt>Source</dt><dd>Website form</dd></div>
+          <div><dt>Postcode</dt><dd>CV3 1EJ</dd></div>
+          <div><dt>Prefers</dt><dd id="pref">WhatsApp</dd></div>
+          <div><dt>Owner</dt><dd>Sam Carter</dd></div>
+        </dl>
+        <ol class="rail" id="steps"></ol>
+      </aside>
       <div class="chan" id="chan"></div>
-      <div class="feed">
-        <div class="feed-title"><span>What forecourtflow. is doing</span><em>● Live</em></div>
-        <div id="feed"></div>
+      <div class="side">
+        <div class="card why" id="why" aria-live="polite"></div>
+        <div class="feed"><div class="feed-title"><span>Activity log</span><em>● Live</em></div><div id="feed"></div></div>
       </div>
     </div>
-    <p class="caption" id="caption">&nbsp;</p>
+    <div class="bars" id="bars"></div>
   </div>
 </section>
 
@@ -157,8 +171,8 @@
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-<script src="i18n.js?v=27"></script>
-<script src="demo.js?v=27"></script>
-<script src="app.js?v=27"></script>
+<script src="i18n.js?v=29"></script>
+<script src="demo.js?v=29"></script>
+<script src="app.js?v=29"></script>
 </body>
 </html>

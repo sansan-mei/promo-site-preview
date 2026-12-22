@@ -126,7 +126,37 @@ function addEM(list, m) {
 function addEvent(e) {
   feed.querySelectorAll(".run").forEach((n) => n.classList.remove("run"));
   feed.insertAdjacentHTML("afterbegin", `<div class="card-ev run"><span class="ico">${e.ico}</span><div><div class="t">${e.title}<small>now</small></div><p>${e.sub}</p></div></div>`);
-  while (feed.children.length > 4) feed.lastChild.remove();
+  while (feed.children.length > 3) feed.lastChild.remove();
+}
+
+// What each step is based on. Shown large beside the conversation.
+const rows = (a) => a.map(([k, v]) => `<li><span>${k}</span><b>${v}</b></li>`).join("");
+const kv = (a) => `<ul class="kv">${rows(a)}</ul>`;
+const table = `<div class="sheet"><small>Your price table</small><div class="hit"><span>Electric SUV Long Range</span><b>400 mi WLTP</b></div><div><span>Electric SUV Standard</span><b>295 mi WLTP</b></div><div><span>Family hatchback</span><b>260 mi WLTP</b></div></div>`;
+const map = `<div class="map"><svg viewBox="0 0 280 96" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-10 70C50 55 80 90 140 62S230 20 290 34M60 -10c6 40 40 50 30 120M190 -10c-14 36 20 70 4 120" fill="none" stroke="#fff" stroke-width="7"/><path d="M62 68C100 80 120 70 140 62s40-24 66-28" fill="none" stroke="#2f7d63" stroke-width="2.5" stroke-dasharray="5 5"/><circle cx="62" cy="68" r="7" fill="#24322c"/><circle cx="206" cy="34" r="9" fill="#e59a00" stroke="#fff" stroke-width="3"/></svg></div>`;
+const slots = (on) => `<div class="slots"><span class="${on ? "sel" : ""}">Thu 17:30</span><span>Sat 10:00</span></div>`;
+const WHY = { wa: [
+  ["What came in", kv([["Asked about", "Range"], ["Channel", "WhatsApp is fine"], ["Arrived", "Tue 19:12"]])],
+  ["Contact check", `<div class="score"><b>A</b>${kv([["Postcode", "Found"], ["Mobile", "Format valid"], ["Email", "Takes mail"]])}</div>`],
+  ["Where the number came from", table],
+  ["Approval", kv([["Approved by", "Sam Carter"], ["Price check", "Passed"], ["Sent", "19:14"]])],
+  ["Nearest showroom", map + kv([["From CV3 1EJ", "About 6 miles"]])],
+  ["Test drive request", slots(1) + kv([["Status", "Dealer to confirm"]])],
+  ["Handover to Sam", kv([["Interest", "High"], ["Wants", "Long Range test drive"], ["Time", "Thu 17:30"], ["Attached", "Full conversation"]])],
+], em: [
+  ["What came in", kv([["Asked about", "Range, test drive"], ["Channel", "Email"], ["Arrived", "Tue 09:03"]])],
+  ["Contact check", `<div class="score"><b>A</b>${kv([["Postcode", "Found"], ["Domain", "Takes mail"], ["Address", "Format valid"]])}</div>`],
+  ["Where the number came from", table],
+  ["Approval", kv([["Approved by", "Sam Carter"], ["Unsubscribe line", "Added"], ["Sent", "09:06"]])],
+  ["Test drive slot", slots(1) + kv([["Status", "Dealer to confirm"]])],
+  ["Handover to Sam", kv([["Interest", "High"], ["Wants", "Long Range test drive"], ["Time", "Thu 17:30"], ["Attached", "Full conversation"]])],
+]};
+function showWhy(i) {
+  const [title, body] = WHY[scen.view][i];
+  $("#why").innerHTML = `<h3>${title}</h3>${body}`;
+  const h = $("#heat"), warm = i >= scen.steps.length - 2;
+  h.textContent = warm ? "Hot" : i ? "Warm" : "New"; h.className = "heat" + (warm ? " hot" : "");
+  $("#pref").textContent = scen.view === "wa" ? "WhatsApp" : "Email";
 }
 
 function render(i) {
@@ -139,6 +169,7 @@ function render(i) {
     if (k === i) { b.style.setProperty("--d", scen.steps[i].ms + "ms"); b.firstChild.style.animation = "none"; void b.offsetWidth; b.firstChild.style.animation = ""; }
   });
   cap.textContent = scen.steps[i].cap;
+  showWhy(i);
 }
 
 function play(i) {

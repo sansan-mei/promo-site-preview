@@ -26,8 +26,8 @@ $("tr[data-p]").classList.add("hit");
 if (anim) {
   gsap.registerPlugin(ScrollTrigger);
   // Hero entrance
-  gsap.from(".hero-copy > h1, .hero-copy > .lead", { y: 36, opacity: 0, duration: 0.9, stagger: 0.12, ease: "expo.out" });
-  gsap.from(".stage", { y: 60, opacity: 0, duration: 1, delay: 0.2, ease: "expo.out" });
+  gsap.from(".fold-head > *", { y: 36, opacity: 0, duration: 0.9, stagger: 0.12, ease: "expo.out" });
+  gsap.from(".board", { y: 60, opacity: 0, duration: 1, delay: 0.2, ease: "expo.out" });
 
   // Statement lights up word by word
   const say = $("#say");

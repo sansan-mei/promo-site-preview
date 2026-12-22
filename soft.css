@@ -1,33 +1,14 @@
 /* soft style layer: rounded, airy, pastel. Loaded last. */
 :root{--ink:#24322c;--green:#2f7d63;--green2:#eaf5ef;--amber:#ffc76b;--cream:#24322c;--soft-shadow:0 1px 2px #24322c0a,0 18px 44px -18px #3f6b5a2e}
 body{font-family:"Plus Jakarta Sans",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#fcfcfa;color:var(--ink);line-height:1.65}
-.mono,.kicker,.hero .caption,.hero .steps li time{font-family:inherit}
-h1,h2,h3,.hero h1,html[lang=zh] .hero h1{font-family:inherit;font-stretch:100%;font-weight:700;text-transform:none;letter-spacing:-.025em;line-height:1.18}
+.mono,.kicker{font-family:inherit}
+h1,h2,h3{font-family:inherit;font-stretch:100%;font-weight:700;text-transform:none;letter-spacing:-.025em;line-height:1.18}
 h2,html[lang=zh] h2{font-size:clamp(30px,3.6vw,48px)}
 .logo{font-stretch:100%;font-weight:700;font-size:20px}
 .logo i{width:20px;height:20px;border-radius:7px;transform:none;background:linear-gradient(135deg,#ffd58f,#8fd0b2)}
 .nav nav a{color:#56685f}
 .btn{background:var(--green);color:#fff;border-radius:999px;font-weight:600;box-shadow:0 10px 22px -12px #2f7d63b0}
 #lang{border:0;border-radius:999px;background:#fff;box-shadow:var(--soft-shadow);font-family:inherit;font-weight:600}
-
-.hero h1,html[lang=zh] .hero h1{font-size:clamp(30px,min(3.3vw,6vh),48px)}
-.hero h1 .dot{color:var(--green)}
-.hero .lead{color:#5d6e66}
-.hero .steps li{border:0;border-radius:16px;box-shadow:0 1px 2px #24322c0d,0 8px 20px -14px #3f6b5a40;font-weight:500}
-.hero .steps li .ic{border-radius:10px;background:#eef6f1}
-.hero .steps li time{background:transparent;color:#8a9a92}
-.hero .steps li.on{background:#eaf5ef;box-shadow:0 0 0 1.5px #9fd3bb,0 12px 26px -16px #2f7d6366}
-.hero .steps li.on .ic{background:#fff}.hero .steps li.on .ic svg{color:var(--green)}
-.hero .steps li.on time{background:#fff;color:var(--green);border-radius:999px}
-.hero .stage{background:linear-gradient(150deg,#e5f4ec,#f4f8ef 55%,#fff1dc);border:0;border-radius:32px;box-shadow:var(--soft-shadow)}
-.hero .tabs,.hero .tab,.hero .pill{border-radius:999px}
-.hero .tabs{background:#ffffffb0}.hero .tab.on{background:#fff;color:var(--green);box-shadow:0 4px 12px -6px #24322c40}
-.hero .pill{border:0;background:#ffffffc0}
-.hero .phone,.hero .mail{border-radius:20px;box-shadow:0 14px 34px -22px #24322c66}
-.hero .card-ev{border-radius:18px;background:#ffffffd9;box-shadow:0 8px 20px -16px #24322c59}
-.hero .card-ev .ico{background:#eef6f1;color:var(--green);border-radius:12px}
-.hero .card-ev.run{outline:1.5px solid #9fd3bb;background:#fff}
-
 .statement{background:linear-gradient(180deg,#fcfcfa,#f0f8f3);color:var(--ink);padding-top:12vh;padding-bottom:12vh}
 .statement p{font-stretch:100%;font-weight:600;font-size:clamp(26px,3.4vw,46px);line-height:1.45;max-width:980px;margin:0 auto;text-align:center}
 .road{background:#f0f8f3}
@@ -40,7 +21,6 @@ h2,html[lang=zh] h2{font-size:clamp(30px,3.6vw,48px)}
 .tarmac{background:transparent}
 .lane{height:8px;border-radius:8px;background:#d5e9de;top:80px}
 #car path:first-child{fill:#ffc76b}
-
 .gate{background:#fcfcfa}
 .gate p{color:#5d6e66}
 .toggle{gap:8px}
@@ -48,99 +28,13 @@ h2,html[lang=zh] h2{font-size:clamp(30px,3.6vw,48px)}
 .toggle button.on{background:var(--green);color:#fff}
 .scanner{border:0;border-radius:28px;box-shadow:var(--soft-shadow)}
 .scanner .draft{font-size:21px;color:var(--ink)}
-
 .ribbon{background:#fff3dc;transform:none;color:#7a5a1e;padding:16px 0}
 .ribbon span{font-stretch:100%;font-weight:600;text-transform:none;font-size:18px;border:0;padding:0 28px}
 .ribbon span::before{content:"•";margin-right:28px;color:#e8a63a;margin-left:-28px}
-
 .faq{background:#fcfcfa}
 details{border:0;background:#fff;border-radius:20px;box-shadow:var(--soft-shadow);padding:20px 26px;margin-bottom:14px}
 summary{font-size:17px;font-weight:600}
 details p{color:#5d6e66}
 .cta{background:linear-gradient(140deg,#e2f3ea,#fff2dc);margin:0 3vw;border-radius:36px;padding-top:90px;padding-bottom:96px}
 .plate{background:var(--green);color:#fff;border:0;border-radius:999px;box-shadow:0 18px 34px -18px #2f7d63cc;font-size:20px;font-weight:600;font-stretch:100%;letter-spacing:0;padding:17px 42px}
-@media(min-width:981px){.hero{align-items:center}.hero .lead{display:block;margin-top:14px;font-size:15px}.hero .steps{margin-top:18px}}
-@media(min-width:981px) and (max-height:750px){.hero .lead{display:none}}
-h1,h2,.statement p{text-wrap:balance}
-html[lang=zh] .hero h1{font-size:clamp(28px,min(2.8vw,6vh),40px)}
-
-/* demo stage: deeper backdrop so the WhatsApp / email windows stand out */
-.hero .stage{background:radial-gradient(130% 100% at 20% 0%,#3f8a70 0%,#2a5f4e 55%,#1f473b 100%);color:#fff;box-shadow:0 30px 60px -30px #1f473bb0}
-.hero .bars i{background:#ffffff33}.hero .bars i b{background:var(--amber)}
-.hero .tabs{background:#ffffff1f}.hero .tab{color:#e3f1ea}.hero .tab.on{background:#fff;color:#1f473b}
-.hero .pill{background:#ffffff1f;color:#fff}
-.hero .feed-title{color:#d3e8de}.hero .feed-title em{color:#ffd58f}
-.hero .card-ev{background:#ffffffeb;color:var(--ink)}.hero .card-ev.run{background:#fff;outline:2px solid var(--amber)}
-.hero .caption{color:#fff}
-
-/* hero layout: top aligned, big headline, one clear dark panel */
-@media(min-width:981px){
- .hero{grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:40px;align-items:start;padding-top:88px;padding-bottom:28px}
- .hero h1,html[lang=zh] .hero h1{font-size:clamp(34px,min(4vw,7vh),58px);line-height:1.16;font-weight:800;color:#0f1d17;margin-top:2px}
- html[lang=zh] .hero h1{font-size:clamp(34px,min(3.5vw,6.4vh),50px);line-height:1.25}
- .hero .lead{font-size:16px;margin-top:18px;color:#56655d}
- .hero .lead b{margin-right:4px}
- .hero .steps{margin-top:24px;gap:6px}
- .hero .steps li{padding:8px 12px;font-size:14px;font-weight:600;border-radius:12px;box-shadow:none;border:1px solid #e4e9e5}
- .hero .steps li .ic{width:26px;height:26px;border-radius:8px}
- .hero .steps li.on{border-color:#2f7d63;box-shadow:0 0 0 1px #2f7d63}
- .hero .stage{height:calc(100vh - 116px);min-height:540px;max-height:760px;border-radius:26px;padding:18px 20px}
-}
-@media(min-width:981px) and (max-height:750px){.hero .steps li{padding:5px 10px;font-size:13px}.hero .steps li .ic{width:22px;height:22px}}
-.hero h1 .dot{margin-left:-.08em}
-.hero .stage{background:radial-gradient(130% 100% at 20% 0%,#234a3c 0%,#122a21 50%,#0b1914 100%)}
-.hero .card-ev.run{outline-offset:-2px}
-@media(min-width:981px){
- .hero{grid-template-columns:minmax(0,470px) minmax(0,1fr)}
- .hero h1{font-size:clamp(32px,min(3.3vw,6.4vh),48px)}
- .hero .steps{margin-top:20px;gap:7px}
- .hero .steps li{padding:11px 14px;font-size:16px}
- .hero .steps li .ic{width:30px;height:30px}
- .hero .steps li time{font-size:13px}
-}
-@media(min-width:981px) and (max-height:750px){.hero .steps{gap:6px}.hero .steps li{padding:8px 12px;font-size:15px}.hero .steps li .ic{width:26px;height:26px}}
-/* keep the subtitle on short screens too */
-@media(min-width:981px){.hero .lead{display:block!important;font-size:16px;line-height:1.5;margin-top:14px}}
-@media(min-width:981px) and (max-height:750px){
- .hero{padding-top:80px}
- .hero h1,html[lang=zh] .hero h1{font-size:clamp(28px,5.2vh,38px)}
- .hero .lead{font-size:14.5px;margin-top:10px}
- .hero .steps{margin-top:14px;gap:5px}
- .hero .steps li{padding:5px 12px;font-size:15px}
-}
-/* more breathing room between the three hero columns */
-@media(min-width:981px){
- .hero{max-width:1600px;padding-left:3.5vw;padding-right:3.5vw;grid-template-columns:minmax(0,clamp(360px,29vw,460px)) minmax(0,1fr);column-gap:clamp(40px,4.5vw,80px)}
- .hero .stage{padding:22px 28px 18px}
- .hero .stage-body{grid-template-columns:minmax(0,1fr) minmax(0,.9fr);column-gap:clamp(24px,2.4vw,40px)}
- .hero .card-ev{margin-bottom:14px;padding:14px 16px;gap:14px}
-}
-/* left column: space between headline, subtitle and list */
-@media(min-width:981px){
- .hero h1{font-size:clamp(30px,min(2.9vw,6vh),44px);line-height:1.2}
- .hero .lead{margin-top:26px;line-height:1.65}
- .hero .steps{margin-top:36px;gap:6px}
- .hero .steps li{padding:9px 14px}
-}
-@media(min-width:981px) and (max-height:850px){.hero .steps{margin-top:30px}.hero .steps li{padding:7px 14px}}
-@media(min-width:981px) and (max-height:750px){
- .hero h1,html[lang=zh] .hero h1{font-size:clamp(26px,4.8vh,34px)}
- .hero .lead{margin-top:16px;font-size:14px;line-height:1.55}
- .hero .steps{margin-top:22px;gap:4px}
- .hero .steps li{padding:3px 10px;font-size:14px}
- .hero .steps li .ic{width:24px;height:24px}
-}
-/* both columns share one height, so their bottoms line up */
-@media(min-width:981px){
- .hero{--h:clamp(540px,calc(100vh - 116px),760px)}
- .hero .hero-copy{height:var(--h);display:flex;flex-direction:column}
- .hero .stage{height:var(--h);min-height:0;max-height:none}
- .hero .steps{margin-top:auto;padding-top:24px}
-}
-@media(min-width:981px) and (max-height:750px){.hero .steps{padding-top:14px}}
-/* let the list fill the column instead of leaving a hole under the subtitle */
-@media(min-width:981px){
- .hero .steps{flex:1;min-height:0;margin-top:30px;padding-top:0;display:flex;flex-direction:column;gap:8px}
- .hero .steps li{flex:1;min-height:0}
-}
-@media(min-width:981px) and (max-height:750px){.hero .steps{margin-top:18px;padding-top:0;gap:4px}}
+h1,h2,.statement p{text-wrap:balance}/* demo stage: deeper backdrop so the WhatsApp / email windows stand out */
