@@ -93,3 +93,5 @@ html[lang=zh] .why h3{font-family:inherit;font-weight:700;font-size:18px}
  .why{padding:10px 14px}.why h3{font-size:19px}.kv li,.sheet div{padding:2.5px 8px 2.5px 0;font-size:12px}.sheet div{padding-left:8px}.map{height:56px}.score>b{font-size:56px}
 }
 @media(max-width:980px){.demo-tag{display:none}.board .pill{margin-left:auto}}
+.board .msg.draft,.board .em.draft{border-color:#2f7d63}
+.board .msg .nm,.board .need,.board .need u{color:#2f7d63}.board .need u{border-color:#a9d3bd}.board .need b{background:#2f7d63}
