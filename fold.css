@@ -153,3 +153,4 @@ html[lang=zh] .why h3{font-family:inherit;font-weight:700;font-size:18px}
 }
 @media(min-width:981px) and (max-width:1420px){.cols{column-gap:10px}.board .chan{width:clamp(264px,46cqh,320px)}.lead-card{padding:12px 10px}.why{padding:12px}.rail li{gap:7px;padding:0 5px}.demo-tag{display:none}}
 @media(min-width:981px) and (max-width:1180px){.fold,html[lang=zh] .fold{grid-template-columns:240px minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr) 270px}.side{display:none}.board .chan{width:270px}}
+@media(min-width:981px){html[lang=zh] .fold h1{font-size:clamp(30px,2.9vw,50px);line-height:1.3}}
