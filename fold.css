@@ -98,12 +98,6 @@ html[lang=zh] .why h3{font-family:inherit;font-weight:700;font-size:18px}
 
 /* one-line headline, phone-sized demo in the middle */
 @media(min-width:981px){
- .fold-head{grid-template-columns:1fr;gap:10px;justify-items:center;text-align:center}
- .fold h1{font-size:clamp(40px,min(5vw,9vh),76px);line-height:1.05;white-space:nowrap}
- .fold h1 em{display:inline;font-size:inherit}
- .fold-side{display:flex;align-items:center;justify-content:center;gap:28px;text-align:left}
- .fold-side p{max-width:700px}
- .fold-cta{margin:0;flex:none;white-space:nowrap}
  .cols{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-rows:minmax(0,1fr);column-gap:22px;container-type:size}
  .board .chan{width:clamp(270px,54cqh,360px);height:100%;padding:7px;background:#0b0f0d;border-radius:38px;box-shadow:0 24px 40px -20px #000c,inset 0 0 0 1px #ffffff2e;position:relative}
  .board .chan::before{content:"";position:absolute;top:12px;left:50%;translate:-50%;width:74px;height:19px;border-radius:99px;background:#0b0f0d;z-index:2}
@@ -143,3 +137,19 @@ html[lang=zh] .why h3{font-family:inherit;font-weight:700;font-size:18px}
 .board .card-ev .t small{color:#8d9b94}.board .card-ev p{color:var(--dim)}
 .board .bars i{background:#24322c17}.board .bars i b{background:#2f7d63}
 .board .chan{box-shadow:0 26px 44px -24px #24322c80}
+
+/* left copy, right board: the board gets the full screen height */
+@media(min-width:981px){
+ .fold,html[lang=zh] .fold{display:grid;grid-template-columns:clamp(270px,23vw,380px) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:clamp(24px,2.6vw,44px);max-width:1680px;height:max(100vh,640px);min-height:0;padding:76px clamp(20px,2.4vw,40px) 16px}
+ .fold-head{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:24px;text-align:left}
+ .fold h1,html[lang=zh] .fold h1{font-size:clamp(34px,3.6vw,58px);line-height:1.12;white-space:normal}
+ .fold h1 em{display:block;white-space:normal;margin-top:.1em}
+ .fold-side{display:block}
+ .fold-side p{font-size:16.5px;line-height:1.7}
+ .fold-cta{display:flex;margin-top:28px}
+ .board{min-height:0;min-width:0}
+ .cols{grid-template-columns:minmax(0,1fr) auto minmax(0,1.1fr);column-gap:14px}
+ .board .chan{width:clamp(280px,48cqh,350px)}
+}
+@media(min-width:981px) and (max-width:1420px){.cols{column-gap:10px}.board .chan{width:clamp(264px,46cqh,320px)}.lead-card{padding:12px 10px}.why{padding:12px}.rail li{gap:7px;padding:0 5px}.demo-tag{display:none}}
+@media(min-width:981px) and (max-width:1180px){.fold,html[lang=zh] .fold{grid-template-columns:240px minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr) 270px}.side{display:none}.board .chan{width:270px}}
