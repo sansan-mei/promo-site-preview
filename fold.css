@@ -121,3 +121,25 @@ html[lang=zh] .why h3{font-family:inherit;font-weight:700;font-size:18px}
 }
 @media(min-width:981px){.board .chan{width:clamp(290px,56cqh,360px)}.board .msg{font-size:13px;max-width:90%}.board .need b,.board .need u{white-space:nowrap}}
 @media(min-width:981px) and (max-height:750px){.map{height:88px}}
+
+/* plain sans headline; light board in the page's own palette */
+.fold h1,html[lang=zh] .fold h1{font-family:inherit;font-weight:800;letter-spacing:-.03em;color:var(--ink)}
+.fold h1 em{font-style:normal;color:#2f7d63}
+.why h3,html[lang=zh] .why h3{font-family:inherit;font-weight:700;font-size:17px;letter-spacing:-.01em}
+.score>b{font-family:inherit;font-weight:800}
+@media(min-width:981px){.fold h1{font-size:clamp(36px,min(4.3vw,7.6vh),64px)}}
+@media(min-width:981px) and (max-height:750px){.fold h1,html[lang=zh] .fold h1{font-size:clamp(30px,6vh,40px)}.why h3{font-size:15px}}
+.board{background:#eef4ef;border:1px solid #e0e9e2;box-shadow:0 30px 60px -45px #24322c55}
+.board-bar{color:var(--ink)}
+.board .tabs{background:#fff}.board .tab{color:#4d6056}.board .tab.on{background:#2f7d63;color:#fff}
+.board .caption{color:#2f7d63;font-weight:600}
+.demo-tag{color:var(--dim);border-color:#cfdcd2}
+.board .pill{background:#fff;color:var(--ink)}
+.cols .card{box-shadow:0 10px 24px -18px #24322c40}
+.board .feed-title{color:var(--dim)}.board .feed-title em{color:#2f7d63}
+.board .card-ev{background:#ffffff99;color:var(--ink)}
+.board .card-ev.run{background:#fff;box-shadow:0 8px 18px -14px #24322c59}
+.board .card-ev .ico{background:#e6f1ea;color:#2f7d63}
+.board .card-ev .t small{color:#8d9b94}.board .card-ev p{color:var(--dim)}
+.board .bars i{background:#24322c17}.board .bars i b{background:#2f7d63}
+.board .chan{box-shadow:0 26px 44px -24px #24322c80}
