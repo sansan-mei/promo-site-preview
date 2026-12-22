@@ -1,4 +1,5 @@
 // Page works without this file's animation; all content is in the HTML.
+(() => {
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
 $("#yr").textContent = new Date().getFullYear();
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches || location.search.includes("static");
@@ -54,3 +55,4 @@ if (anim) {
   gsap.from(".plate", { scale: 0.3, rotate: -8, duration: 1, ease: "elastic.out(1,.5)", scrollTrigger: { trigger: ".cta", start: "top 65%" } });
   document.fonts.ready.then(() => ScrollTrigger.refresh());
 }
+})();
